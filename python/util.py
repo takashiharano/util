@@ -3,7 +3,7 @@
 # Released under the MIT License
 # https://libutil.com/
 # Python 3.6+
-v = '202611252138'
+v = '202612152142'
 
 import sys
 import os
@@ -3612,6 +3612,7 @@ def send_as_file(content, filename='', content_type='application/octet-stream', 
         response_headers.append('Content-Length: ' + str(content_len))
 
     if filename != '':
+        filename = filename.replace('\\', '\\\\').replace('"', '\\"')
         response_headers.append('Content-Disposition: attachment;filename="' + filename + '"')
 
     if etag != '':
