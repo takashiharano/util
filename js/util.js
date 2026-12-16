@@ -5,7 +5,7 @@
  * https://libutil.com/
  */
 var util = util || {};
-util.v = '202611281707';
+util.v = '202612170045';
 
 util.SYSTEM_ZINDEX_BASE = 0x7ffffff0;
 util.DFLT_FADE_SPEED = 500;
@@ -7319,11 +7319,11 @@ util.decodeBase64asT = function(s) {
 };
 util.decodeBase64asB = function(s) {
   var b = atob(s);
-  var a = [];
+  var a = new Uint8Array(b.length);
   for (var i = 0; i < b.length; i++) {
-    a.push(b[i].charCodeAt(0));
+    a[i] = b.charCodeAt(i);
   }
-  return new Uint8Array(a);
+  return a;
 };
 
 util.toBinaryString = function(a) {
