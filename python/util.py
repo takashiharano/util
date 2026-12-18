@@ -3,7 +3,7 @@
 # Released under the MIT License
 # https://libutil.com/
 # Python 3.6+
-v = '202612182014'
+v = '202612182036'
 
 import sys
 import os
@@ -91,6 +91,10 @@ def get_arg(n, default=''):
     if n >= len(sys.argv):
         return default
     return sys.argv[n]
+
+def input_password(prompt='Password: '):
+    import getpass
+    return getpass.getpass(prompt)
 
 #------------------------------------------------------------------------------
 # lang
