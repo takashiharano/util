@@ -3,7 +3,7 @@
 # Released under the MIT License
 # https://libutil.com/
 # Python 3.6+
-v = '202612152142'
+v = '202612182014'
 
 import sys
 import os
@@ -854,8 +854,8 @@ def from_json(s, cls=None, object_hook=None, parse_float=None,
                       parse_float=parse_float, parse_int=parse_int,
                       parse_constant=parse_constant, object_pairs_hook=object_pairs_hook)
 
-# Load Dict
-def load_dict(path, default=None, cls=None, object_hook=None,
+# Load JSON
+def load_json(path, default=None, cls=None, object_hook=None,
               parse_float=None, parse_int=None, parse_constant=None, object_pairs_hook=None):
     if path_exists(path):
         s = read_text_file(path)
@@ -868,8 +868,8 @@ def load_dict(path, default=None, cls=None, object_hook=None,
         ret = default.copy()
     return ret
 
-# Save Dict
-def save_dict(path, obj, skipkeys=False, ensure_ascii=False, check_circular=True,
+# Save JSON
+def save_json(path, obj, skipkeys=False, ensure_ascii=False, check_circular=True,
               allow_nan=True, cls=None, indent=1, separators=None,
               default=None, sort_keys=False, sync=True):
     s = json.dumps(obj, skipkeys=skipkeys, ensure_ascii=ensure_ascii,
@@ -884,11 +884,12 @@ def make_parent_dir(path):
     if parent_path and not path_exists(parent_path):
         mkdir(parent_path)
 
-# Append Dict
-def append_dict(path, obj, skipkeys=False, ensure_ascii=False, check_circular=True,
+# Append an element to a JSON array in a file
+# [] -> [{JSON}] -> [{JSON}, {JSON}]
+def append_json_array_file(path, obj, skipkeys=False, ensure_ascii=False, check_circular=True,
                 allow_nan=True, cls=None, indent=1, separators=None,
                 default=None, sort_keys=False, max=0, reverse=False, sync=True):
-    d = load_dict(path, default=[])
+    d = load_json(path, default=[])
 
     if reverse:
         d.insert(0, obj)
@@ -908,7 +909,7 @@ def append_dict(path, obj, skipkeys=False, ensure_ascii=False, check_circular=Tr
 
         new_data = new_data[start:end]
 
-    save_dict(path, new_data, skipkeys=skipkeys, ensure_ascii=ensure_ascii, check_circular=check_circular,
+    save_json(path, new_data, skipkeys=skipkeys, ensure_ascii=ensure_ascii, check_circular=check_circular,
               allow_nan=allow_nan, cls=cls, indent=indent, separators=separators,
               default=default, sort_keys=sort_keys, sync=sync)
 
