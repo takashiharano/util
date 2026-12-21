@@ -3,7 +3,7 @@
 # Released under the MIT License
 # https://libutil.com/
 # Python 3.6+
-v = '202612182036'
+v = '202612210014'
 
 import sys
 import os
@@ -2765,7 +2765,7 @@ def generate_uuid(version=4, **kwargs):
 #------------------------------------------------------------------------------
 # Hash
 #------------------------------------------------------------------------------
-def hash(src, algorithm='SHA-256'):
+def get_hash_bytes(src, algorithm='SHA-256'):
     m = None
 
     if algorithm == 'SHA-256':
@@ -2791,18 +2791,21 @@ def hash(src, algorithm='SHA-256'):
         m = hashlib.sha3_384()
 
     if m is None:
-        return ''
+        return b''
 
     if typename(src) == 'str':
         src = src.encode()
 
     m.update(src)
-    return m.hexdigest()
+    return m.digest()
+
+def get_hash_string(src, algorithm='SHA-256'):
+    return get_hash_bytes(src, algorithm).hex()
 
 # Returns a hash string of the file content
 def get_file_hash(path, algorithm='SHA-256'):
     b = read_binary_file(path)
-    return hash(b, algorithm)
+    return get_hash_string(b, algorithm)
 
 #------------------------------------------------------------------------------
 # Ring Buffer
