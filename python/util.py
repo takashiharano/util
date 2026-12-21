@@ -3,7 +3,7 @@
 # Released under the MIT License
 # https://libutil.com/
 # Python 3.6+
-v = '202612212140'
+v = '202612212302'
 
 import sys
 import os
@@ -1264,7 +1264,7 @@ class DateTime:
             self.offset = int(offset.total_seconds())
 
     # 2020-01-02 12:34:56.123456 +09:00
-    def to_str(self, fmt='%Y-%m-%d %H:%M:%S.%f %Z'):
+    def to_string(self, fmt='%Y-%m-%d %H:%M:%S.%f %Z'):
         s = fmt
         s = replace(s, '%Y', self.yyyy)
         s = replace(s, '%m', self.mm)
@@ -1394,7 +1394,7 @@ def get_timestamp_of_day(timestr='00:00:00.000000', fmt='%H:%M:%S.%f', offset=0)
 # Returns the midnight timestamp for the given moment.
 def get_midnight_timestamp(dt=None):
     dt1 = DateTime(dt)
-    s = dt1.to_str('%Y%m%d')
+    s = dt1.to_string('%Y%m%d')
     dt0 = DateTime(s)
     midnight = dt0.timestamp
     return midnight
@@ -1784,7 +1784,7 @@ class ClockTime:
     # (HMS  ) '25:00:00'
     # (HMSs ) '25:00:00.000000'
     # (HMSsD) '25:00:00.000000'
-    def to_str(self, fmt='HMSsD', by_the_day=False):
+    def to_string(self, fmt='HMSsD', by_the_day=False):
         hh = self.str_hours(by_the_day)
         mi = self.str_minutes(by_the_day)
         ss = self.str_seconds(by_the_day)
@@ -3774,7 +3774,7 @@ class Record:
             v = self.fields[index]
         return v
 
-    def to_str(self, sep='\t', csvmode=True, quot=False):
+    def to_string(self, sep='\t', csvmode=True, quot=False):
         r = ''
         for i in range(len(self.fields)):
             if i > 0:
@@ -3940,7 +3940,7 @@ def file_dump(path, limit=0, last_rows=16):
 # Console Print
 #------------------------------------------------------------------------------
 def printlog(msg=''):
-    t = DateTime().to_str('%Y-%m-%d %H:%M:%S.%F %Z')
+    t = DateTime().to_string('%Y-%m-%d %H:%M:%S.%F %Z')
     print(t + '  ' + msg)
 
 def print_elapsed_time(prefix='', suffix=''):
