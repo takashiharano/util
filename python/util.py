@@ -3,7 +3,7 @@
 # Released under the MIT License
 # https://libutil.com/
 # Python 3.6+
-v = '202612212302'
+v = '202612220119'
 
 import sys
 import os
@@ -2738,6 +2738,10 @@ def random_string(min=8, max=None, tbl=[*'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijkl
         s += tbl[n]
 
     return s
+
+# Bytes
+def random_bytes(size):
+    return os.urandom(size)
 
 #------------------------------------------------------------------------------
 # UUID
