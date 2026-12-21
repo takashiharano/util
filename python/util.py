@@ -3,7 +3,7 @@
 # Released under the MIT License
 # https://libutil.com/
 # Python 3.6+
-v = '202612210014'
+v = '202612212140'
 
 import sys
 import os
@@ -1328,7 +1328,7 @@ def get_datetime(src=None, fmt=None, tz=None):
 
 # datetime                  -> '2019-01-02 12:34:56.123456'
 # 1546400096.123456 (float) -> '2019-01-02 12:34:56.123456'
-def get_datetime_str(dt=None, fmt='%Y-%m-%d %H:%M:%S.%f', tz=None):
+def get_datetime_string(dt=None, fmt='%Y-%m-%d %H:%M:%S.%f', tz=None):
     if dt is None:
         if tz is None:
             dt = datetime.datetime.today()
@@ -1379,8 +1379,8 @@ def get_timestamp(dt=None, fmt=None):
 # timestr='12:34',fmt='%H:%M'
 def get_datetime_of_day(timestr='00:00:00.000000', fmt='%H:%M:%S.%f', offset=0):
     theday = get_timestamp() + offset * 86400
-    theday_str = get_datetime_str(theday)
-    tm = get_datetime_str(get_datetime(timestr, fmt), fmt='%Y-%m-%d %H:%M:%S.%f')
+    theday_str = get_datetime_string(theday)
+    tm = get_datetime_string(get_datetime(timestr, fmt), fmt='%Y-%m-%d %H:%M:%S.%f')
     src = theday_str[:11] + tm[11:]
     return get_datetime(src)
 
@@ -1426,7 +1426,7 @@ def floor_unixtime(unixtime, scale):
         fmt = '%Y%m%dT%H%M'
     elif scale == 'S':
         fmt = '%Y%m%dT%H%M%S'
-    s = get_datetime_str(unixtime, fmt)
+    s = get_datetime_string(unixtime, fmt)
     t = get_timestamp(s)
     return t
 
@@ -1670,7 +1670,7 @@ def _get_next_datetime(year, month, day, time_list, index, tz=None):
 # '20190627T150000', offset=-1 -> '20190628T010000'
 def get_latest_datetime(time_list, moment=None, fmt='%Y%m%dT%H%M%S.%f', offset=0):
     if moment is None:
-        moment = get_datetime_str(fmt=fmt)
+        moment = get_datetime_string(fmt=fmt)
     moment_ts = get_timestamp(moment, fmt)
     latest = None
     idx = -1
@@ -2135,7 +2135,7 @@ def join_path(base, path):
 #  prefix=filename + '_'
 #  -> abc.txt_20190102T123456
 def get_datetime_filename(suffix='', fmt='%Y%m%dT%H%M%S', prefix=''):
-    strtime = get_datetime_str(fmt=fmt)
+    strtime = get_datetime_string(fmt=fmt)
     filename = prefix + strtime + suffix
     return filename
 
